@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Η πρώτη μου !! - Εκπαιδευτικό Παιχνίδι</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Friendly Greek Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        creamBg: '#fbf4e6',
+                        cardBg: '#fffbf5',
+                        brandPurple: '#8b5cf6',
+                    },
+                    fontFamily: {
+                        fredoka: ['Fredoka', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+            font-family: 'Fredoka', sans-serif !important;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* Strict scroll lock for Interactive Whiteboards */
+            background-color: #fbf4e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 16:9 Aspect Ratio Whiteboard Shell */
+        .whiteboard-shell {
+            width: 98vw;
+            max-width: 1200px;
+            aspect-ratio: 16 / 9;
+            max-height: 98vh;
+            background: #ffffff;
+            border-radius: 24px;
+            border: 4px solid #e2b488;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Responsive menu background positioning */
+        .home-bg-container {
+            width: 100%;
+            height: 100%;
+            background-image: url('Παιχνιδι π, τ, σ, α, ε.jpg');
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+
+        /* Animations */
+        @keyframes pulse-success {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .animate-success {
+            animation: pulse-success 0.4s ease-in-out;
+        }
+
+        @keyframes shake-error {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-6px); }
+            40%, 80% { transform: translateX(6px); }
+        }
+
+        .animate-shake {
+            animation: shake-error 0.4s ease-in-out;
+        }
+
+        .touch-none {
+            touch-action: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- WHITEBOARD SCREEN CONTAINER -->
+    <div class="whiteboard-shell">
+
+        <!-- Floating Back Button -->
+        <div id="back-btn-container" class="hidden absolute left-3 top-3 z-50">
+            <button onclick="goToHome()" class="flex items-center gap-2 bg-amber-200 hover:bg-amber-300 text-amber-900 font-bold px-3 py-1.5 rounded-xl shadow-md transition transform active:scale-95 border-2 border-amber-400 cursor-pointer text-sm">
+                <span>🔙</span>
+                <span>Αρχική</span>
+            </button>
+        </div>
+
+        <!-- MAIN MENU VIEW -->
+        <main id="view-home" class="w-full h-full relative">
+            <div class="home-bg-container">
+                <!-- BUTTON 1: Top-Left -->
+                <button onclick="startGame1()" class="absolute top-[26%] left-[6%] w-[30%] h-[22%] rounded-2xl bg-white/0 hover:bg-amber-400/20 active:bg-amber-400/40 border-2 border-transparent hover:border-amber-400/60 transition-all flex items-center justify-center cursor-pointer">
+                    <span class="sr-only">Βρίσκω το γράμμα</span>
+                </button>
+
+                <!-- BUTTON 2: Top-Right -->
+                <button onclick="startGame2()" class="absolute top-[26%] right-[6%] w-[30%] h-[22%] rounded-2xl bg-white/0 hover:bg-amber-400/20 active:bg-amber-400/40 border-2 border-transparent hover:border-amber-400/60 transition-all flex items-center justify-center cursor-pointer">
+                    <span class="sr-only">Εικόνες και φωνούλες</span>
+                </button>
+
+                <!-- BUTTON 3: Bottom-Left -->
+                <button onclick="startGame3()" class="absolute bottom-[16%] left-[5%] w-[33%] h-[24%] rounded-2xl bg-white/0 hover:bg-amber-400/20 active:bg-amber-400/40 border-2 border-transparent hover:border-amber-400/60 transition-all flex items-center justify-center cursor-pointer">
+                    <span class="sr-only">Διαλέγω την παρεούλα</span>
+                </button>
+
+                <!-- BUTTON 4: Bottom-Center -->
+                <button onclick="startGame4()" class="absolute bottom-[16%] left-[38%] w-[26%] h-[22%] rounded-2xl bg-white/0 hover:bg-amber-400/20 active:bg-amber-400/40 border-2 border-transparent hover:border-amber-400/60 transition-all flex items-center justify-center cursor-pointer">
+                    <span class="sr-only">Αντιστοίχηση</span>
+                </button>
+
+                <!-- BUTTON 5: Bottom-Right -->
+                <button onclick="startGame5()" class="absolute bottom-[16%] right-[5%] w-[31%] h-[24%] rounded-2xl bg-white/0 hover:bg-amber-400/20 active:bg-amber-400/40 border-2 border-transparent hover:border-amber-400/60 transition-all flex items-center justify-center cursor-pointer">
+                    <span class="sr-only">Φτιάχνω το γράμμα</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- GAME 1 VIEW: "Βρίσκω το γράμμα" -->
+        <main id="view-game1" class="hidden w-full h-full flex flex-col p-3 bg-amber-50/50 relative">
+            <div class="w-full bg-white rounded-2xl p-2.5 shadow-sm border-2 border-amber-200 text-center flex-none">
+                <div class="flex justify-between items-center text-xs md:text-sm font-semibold text-slate-500 mb-0.5">
+                    <span id="level-indicator">Επίπεδο 1 από 3</span>
+                    <span id="score-tracker" class="bg-amber-100 text-amber-900 px-3 py-0.5 rounded-full border border-amber-300 font-bold">Βρήκες: 0 / 6</span>
+                </div>
+                <h2 id="level-title" class="text-lg md:text-xl font-bold text-indigo-700">
+                    Βρες το γράμμα <span id="target-letter-display" class="text-rose-600 underline">Π π</span>
+                </h2>
+            </div>
+
+            <div class="flex-1 my-2 p-2 bg-white/80 rounded-2xl border border-amber-200 flex items-center justify-center overflow-hidden">
+                <div id="letters-grid" class="grid grid-cols-5 gap-2 w-full max-w-2xl h-full items-center justify-items-center"></div>
+            </div>
+
+            <div id="level-complete-box" class="hidden absolute inset-0 bg-emerald-100/95 z-40 flex flex-col items-center justify-center p-4 text-center border-4 border-emerald-400 animate-bounce">
+                <p class="text-2xl font-bold text-emerald-900 mb-3" id="complete-msg">🎉 Μπράβο! Τα βρήκες όλα</p>
+                <button id="next-lvl-btn" onclick="nextLevel()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-lg px-6 py-2 rounded-xl shadow-md cursor-pointer">
+                    Επόμενο επίπεδο ➔
+                </button>
+            </div>
+        </main>
+
+        <!-- GAME 2 VIEW: "Εικόνες και φωνούλες" -->
+        <main id="view-game2" class="hidden w-full h-full flex flex-col p-3 bg-amber-50/50 relative">
+            <div class="w-full bg-white rounded-2xl p-2.5 shadow-sm border-2 border-amber-200 text-center flex-none">
+                <div class="flex justify-between items-center text-xs md:text-sm font-semibold text-slate-500 mb-0.5">
+                    <span id="g2-level-indicator">Σελίδα 1 από 4</span>
+                    <span id="g2-score-tracker" class="bg-amber-100 text-amber-900 px-3 py-0.5 rounded-full border border-amber-300 font-bold">Βρήκες: 0 / 3</span>
+                </div>
+                <h2 id="g2-level-title" class="text-lg md:text-xl font-bold text-indigo-700">
+                    Πάτησε τις εικόνες που το όνομα τους ξεκινά από <span id="g2-target-letter" class="text-rose-600 underline">π</span>
+                </h2>
+            </div>
+
+            <div class="flex-1 my-2 p-2 bg-white/80 rounded-2xl border border-amber-200 flex items-center justify-center overflow-hidden relative">
+                <div id="images-grid" class="grid grid-cols-3 gap-2 sm:gap-3 w-full h-full max-w-3xl items-center justify-items-center"></div>
+
+                <div id="g2-level-complete-box" class="hidden absolute inset-0 bg-emerald-100/95 z-40 flex flex-col items-center justify-center p-4 text-center border-4 border-emerald-400">
+                    <p class="text-2xl font-bold text-emerald-900" id="g2-complete-msg">🎉 Μπράβο! Βρήκες τις σωστές εικόνες</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- GAME 3 VIEW: "Διαλέγω την παρεούλα" -->
+        <main id="view-game3" class="hidden w-full h-full flex flex-col p-3 bg-amber-50/50 relative">
+            <div class="w-full bg-white rounded-2xl p-2.5 shadow-sm border-2 border-amber-200 text-center flex-none">
+                <div class="flex justify-between items-center text-xs md:text-sm font-semibold text-slate-500 mb-0.5">
+                    <span id="g3-level-indicator">Σελίδα 1 από 8</span>
+                    <span id="g3-score-tracker" class="bg-amber-100 text-amber-900 px-3 py-0.5 rounded-full border border-amber-300 font-bold">Βρήκες: 0 / 1</span>
+                </div>
+                <h2 class="text-lg md:text-xl font-bold text-indigo-700">
+                    Διάλεξε τη σωστή παρεούλα για να συμπληρώσεις τη λέξη!
+                </h2>
+            </div>
+
+            <div class="flex-1 my-2 p-3 bg-white/80 rounded-2xl border border-amber-200 flex flex-col items-center justify-evenly overflow-hidden relative">
+                <div class="h-28 sm:h-36 aspect-video bg-white rounded-2xl p-1 shadow border-2 border-amber-300 flex items-center justify-center overflow-hidden">
+                    <img id="g3-image" src="" alt="Εικόνα λέξης" class="w-full h-full object-cover rounded-xl">
+                </div>
+
+                <div id="g3-word-display" class="text-2xl sm:text-4xl font-bold text-indigo-900 bg-white px-6 py-2 rounded-xl shadow border-2 border-amber-300"></div>
+
+                <div id="g3-options-grid" class="grid grid-cols-4 gap-3 w-full max-w-md"></div>
+
+                <div id="g3-level-complete-box" class="hidden absolute inset-0 bg-emerald-100/95 z-40 flex flex-col items-center justify-center p-4 text-center border-4 border-emerald-400">
+                    <p class="text-2xl font-bold text-emerald-900 mb-3" id="g3-complete-msg">🏆 Τέλεια! Ολοκλήρωσες όλα τα επίπεδα</p>
+                    <button onclick="startGame3()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base px-5 py-2 rounded-xl shadow cursor-pointer">
+                        🔄 Παίξε ξανά από την αρχή
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- GAME 4 VIEW: "Αντιστοίχηση" -->
+        <main id="view-game4" class="hidden w-full h-full flex flex-col p-3 bg-amber-50/50 relative">
+            <div class="w-full bg-white rounded-2xl p-2.5 shadow-sm border-2 border-amber-200 text-center flex-none">
+                <div class="flex justify-between items-center text-xs md:text-sm font-semibold text-slate-500 mb-0.5">
+                    <span>Δραστηριότητα 4</span>
+                    <span id="g4-score-tracker" class="bg-amber-100 text-amber-900 px-3 py-0.5 rounded-full border border-amber-300 font-bold">Βρήκες: 0 / 5</span>
+                </div>
+                <h2 class="text-lg md:text-xl font-bold text-indigo-700">
+                    Ένωσε κάθε εικόνα με τη σωστή λέξη!
+                </h2>
+            </div>
+
+            <div id="g4-arena-container" class="flex-1 my-2 p-2 bg-white/80 rounded-2xl border border-amber-200 relative touch-none flex items-center justify-center overflow-hidden">
+                <svg id="g4-lines-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10" xmlns="http://www.w3.org/2000/svg">
+                    <line id="g4-active-line" x1="0" y1="0" x2="0" y2="0" stroke="#6366f1" stroke-width="5" stroke-linecap="round" stroke-dasharray="8,6" class="hidden" />
+                    <g id="g4-confirmed-lines"></g>
+                </svg>
+
+                <div class="relative z-20 w-full h-full grid grid-cols-2 gap-12 sm:gap-24 items-center max-w-3xl px-4">
+                    <div id="g4-images-column" class="flex flex-col gap-2 w-full"></div>
+                    <div id="g4-words-column" class="flex flex-col gap-2 w-full"></div>
+                </div>
+
+                <div id="g4-victory-box" class="hidden absolute inset-0 bg-emerald-100/95 z-40 flex flex-col items-center justify-center p-4 text-center border-4 border-emerald-400">
+                    <div class="text-5xl mb-2 animate-bounce">🏆</div>
+                    <h2 class="text-2xl font-bold text-emerald-900 mb-1">Μπράβο! Τα ένωσες όλα σωστά!</h2>
+                    <button type="button" onclick="startGame4()" class="mt-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-base px-6 py-2 rounded-xl shadow cursor-pointer">
+                        🔄 Παίξε ξανά από την αρχή
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- GAME 5 VIEW: "Φτιάχνω το γράμμα" -->
+        <main id="view-game5" class="hidden w-full h-full flex flex-col p-3 bg-amber-50/50 relative">
+            <div class="w-full bg-white rounded-2xl p-2 shadow-sm border-2 border-amber-200 text-center flex-none">
+                <div class="flex justify-between items-center text-xs font-semibold text-slate-500 mb-0.5">
+                    <span>Δραστηριότητα 5</span>
+                    <span class="bg-amber-100 text-amber-900 px-3 py-0.5 rounded-full border border-amber-300 font-bold">Γράψε πάνω στις γραμμές</span>
+                </div>
+                <h2 class="text-base sm:text-lg font-bold text-indigo-700">Φτιάξε το γράμμα!</h2>
+            </div>
+
+            <div class="flex-1 my-1 p-2 bg-white/80 rounded-2xl border border-amber-200 flex flex-col items-center justify-between gap-2 overflow-hidden">
+                <div class="flex flex-wrap items-center justify-center gap-2 bg-white px-3 py-1 rounded-xl border border-amber-300 w-full max-w-xl flex-none">
+                    <button id="g5-btn-pencil" onclick="setG5Tool('pencil')" class="flex items-center gap-1 px-3 py-1 rounded-lg font-bold text-white bg-indigo-600 hover:bg-indigo-700 text-xs sm:text-sm cursor-pointer">
+                        <span>✏️ Μολύβι</span>
+                    </button>
+                    <button id="g5-btn-eraser" onclick="setG5Tool('eraser')" class="flex items-center gap-1 px-3 py-1 rounded-lg font-bold text-slate-700 bg-slate-100 border border-slate-300 hover:bg-slate-200 text-xs sm:text-sm cursor-pointer">
+                        <span>🧽 Σβήστρα</span>
+                    </button>
+                    <div id="g5-colors-container" class="flex items-center gap-1.5 border-l border-r border-slate-200 px-2">
+                        <button onclick="setG5Color('#2563eb')" class="w-5 h-5 rounded-full bg-blue-600 hover:scale-110 cursor-pointer"></button>
+                        <button onclick="setG5Color('#dc2626')" class="w-5 h-5 rounded-full bg-red-600 hover:scale-110 cursor-pointer"></button>
+                        <button onclick="setG5Color('#16a34a')" class="w-5 h-5 rounded-full bg-green-600 hover:scale-110 cursor-pointer"></button>
+                        <button onclick="setG5Color('#000000')" class="w-5 h-5 rounded-full bg-black hover:scale-110 cursor-pointer"></button>
+                    </div>
+                    <button onclick="clearG5Canvas()" class="flex items-center gap-1 px-3 py-1 rounded-lg font-bold text-rose-800 bg-rose-100 border border-rose-300 hover:bg-rose-200 text-xs sm:text-sm cursor-pointer">
+                        <span>🔄 Επαναφορά</span>
+                    </button>
+                </div>
+
+                <div id="g5-canvas-container" class="relative flex-1 w-full max-w-2xl bg-white rounded-2xl border-2 border-amber-300 overflow-hidden touch-none">
+                    <img id="g5-bg-img" src="lines.jpg" alt="Γραμμές" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none" onerror="this.onerror=null; this.src='https://placehold.co/800x600/ffffff/94a3b8?text=lines.jpg';">
+                    <canvas id="g5-canvas" class="relative z-10 w-full h-full cursor-crosshair"></canvas>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let audioCtx = null;
+
+        function initAudio() {
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (AudioContext) audioCtx = new AudioContext();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            } catch (e) {}
+        }
+
+        function playCorrectSound() {
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.15);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.25);
+            } catch (e) {}
+        }
+
+        function playWrongSound() {
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(220, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } catch (e) {}
+        }
+
+        function playVictorySound() {
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const notes = [523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.1);
+                    gain.gain.setValueAtTime(0.25, audioCtx.currentTime + idx * 0.1);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + idx * 0.1 + 0.25);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(audioCtx.currentTime + idx * 0.1);
+                    osc.stop(audioCtx.currentTime + idx * 0.1 + 0.25);
+                });
+            } catch (e) {}
+        }
+
+        let g2PageTimer = null;
+        let g3PageTimer = null;
+
+        function resetAllGamesState() {
+            if (g2PageTimer) { clearTimeout(g2PageTimer); g2PageTimer = null; }
+            if (g3PageTimer) { clearTimeout(g3PageTimer); g3PageTimer = null; }
+
+            currentLevelIndex = 0;
+            foundCount = 0;
+            totalTargetsCurrent = 0;
+
+            g2CurrentPage = 0;
+            g2FoundCount = 0;
+            
+            g3CurrentPage = 0;
+            g3FoundCount = 0;
+
+            resetGame4State();
+
+            ['g2-level-complete-box', 'g3-level-complete-box', 'g4-victory-box'].forEach(id => {
+                const box = document.getElementById(id);
+                if (box) box.classList.add('hidden');
+            });
+        }
+
+        function goToHome() {
+            resetAllGamesState();
+            ['images-grid', 'g3-options-grid', 'g4-images-column', 'g4-words-column'].forEach(id => {
+                const container = document.getElementById(id);
+                if (container) container.innerHTML = '';
+            });
+
+            document.getElementById('view-home').classList.remove('hidden');
+            document.getElementById('view-game1').classList.add('hidden');
+            document.getElementById('view-game2').classList.add('hidden');
+            document.getElementById('view-game3').classList.add('hidden');
+            document.getElementById('view-game4').classList.add('hidden');
+            document.getElementById('view-game5').classList.add('hidden');
+            document.getElementById('back-btn-container').classList.add('hidden');
+        }
+
+        function startGame1() {
+            resetAllGamesState();
+            initAudio();
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-game1').classList.remove('hidden');
+            document.getElementById('view-game2').classList.add('hidden');
+            document.getElementById('view-game3').classList.add('hidden');
+            document.getElementById('view-game4').classList.add('hidden');
+            document.getElementById('view-game5').classList.add('hidden');
+            document.getElementById('back-btn-container').classList.remove('hidden');
+            loadLevel(0);
+        }
+
+        function startGame2() {
+            resetAllGamesState();
+            initAudio();
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-game1').classList.add('hidden');
+            document.getElementById('view-game2').classList.remove('hidden');
+            document.getElementById('view-game3').classList.add('hidden');
+            document.getElementById('view-game4').classList.add('hidden');
+            document.getElementById('view-game5').classList.add('hidden');
+            document.getElementById('back-btn-container').classList.remove('hidden');
+            setTimeout(() => { loadGame2Page(0); }, 0);
+        }
+
+        function startGame3() {
+            resetAllGamesState();
+            initAudio();
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-game1').classList.add('hidden');
+            document.getElementById('view-game2').classList.add('hidden');
+            document.getElementById('view-game3').classList.remove('hidden');
+            document.getElementById('view-game4').classList.add('hidden');
+            document.getElementById('view-game5').classList.add('hidden');
+            document.getElementById('back-btn-container').classList.remove('hidden');
+            setTimeout(() => { loadGame3Page(0); }, 0);
+        }
+
+        function startGame4() {
+            resetAllGamesState();
+            initAudio();
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-game1').classList.add('hidden');
+            document.getElementById('view-game2').classList.add('hidden');
+            document.getElementById('view-game3').classList.add('hidden');
+            document.getElementById('view-game4').classList.remove('hidden');
+            document.getElementById('view-game5').classList.add('hidden');
+            document.getElementById('back-btn-container').classList.remove('hidden');
+            setTimeout(() => { initGame4(); }, 0);
+        }
+
+        function startGame5() {
+            resetAllGamesState();
+            initAudio();
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-game1').classList.add('hidden');
+            document.getElementById('view-game2').classList.add('hidden');
+            document.getElementById('view-game3').classList.add('hidden');
+            document.getElementById('view-game4').classList.add('hidden');
+            document.getElementById('view-game5').classList.remove('hidden');
+            document.getElementById('back-btn-container').classList.remove('hidden');
+            setTimeout(() => { initGame5(); }, 0);
+        }
+
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            const newArr = [...array];
+            while (currentIndex !== 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [newArr[currentIndex], newArr[randomIndex]] = [newArr[randomIndex], newArr[currentIndex]];
+            }
+            return newArr;
+        }
+
+        // --- GAME 1 LOGIC ---
+        const levelsData = [
+            { level: 1, targetDisplay: "Π π", boldCap: "Π", boldSmall: "π", targetCount: 6, targets: ["Π", "Π", "Π", "π", "π", "π"], distractors: ["Τ", "τ", "Σ", "σ", "α", "ε", "Ο", "ο", "Κ", "κ", "Μ", "μ", "Ν", "ν"] },
+            { level: 2, targetDisplay: "Τ τ", boldCap: "Τ", boldSmall: "τ", targetCount: 6, targets: ["Τ", "Τ", "Τ", "τ", "τ", "τ"], distractors: ["Π", "π", "Σ", "σ", "α", "ε", "Ο", "ο", "Λ", "λ", "Ρ", "ρ", "Β", "β"] },
+            { level: 3, targetDisplay: "Σ σ ς", boldCap: "Σ", boldSmall: "σ / ς", targetCount: 8, targets: ["Σ", "Σ", "Σ", "σ", "σ", "σ", "ς", "ς"], distractors: ["Π", "π", "Τ", "τ", "α", "ε", "Ο", "ο", "Δ", "δ", "Ε", "ε"] }
+        ];
+
+        let currentLevelIndex = 0;
+        let foundCount = 0;
+        let totalTargetsCurrent = 0;
+
+        function loadLevel(index) {
+            const data = levelsData[index];
+            foundCount = 0;
+            totalTargetsCurrent = data.targetCount;
+
+            document.getElementById('level-indicator').innerText = `Επίπεδο ${data.level} από 3`;
+            document.getElementById('score-tracker').innerText = `Βρήκες: 0 / ${data.targetCount}`;
+            document.getElementById('target-letter-display').innerText = data.targetDisplay;
+            document.getElementById('level-complete-box').classList.add('hidden');
+
+            let letters = shuffle([...data.targets.map(l => ({ char: l, isTarget: true })), ...data.distractors.map(l => ({ char: l, isTarget: false }))]).slice(0, 20);
+
+            const grid = document.getElementById('letters-grid');
+            grid.innerHTML = '';
+
+            letters.forEach((item) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full h-11 sm:h-14 bg-white hover:bg-slate-50 text-slate-800 text-xl sm:text-2xl font-bold rounded-xl shadow border-2 border-amber-300 flex items-center justify-center transition active:scale-95 cursor-pointer`;
+                const span = document.createElement('span');
+                span.innerText = item.char;
+                btn.appendChild(span);
+                btn.onclick = () => handleLetterClick(btn, item, span);
+                grid.appendChild(btn);
+            });
+        }
+
+        function handleLetterClick(btn, item, span) {
+            if (btn.classList.contains('is-correct')) return;
+            if (item.isTarget) {
+                playCorrectSound();
+                btn.classList.add('is-correct', 'bg-emerald-500', 'text-white', 'border-emerald-600', 'animate-success');
+                btn.disabled = true;
+                foundCount++;
+                document.getElementById('score-tracker').innerText = `Βρήκες: ${foundCount} / ${totalTargetsCurrent}`;
+
+                if (foundCount === totalTargetsCurrent) {
+                    setTimeout(() => {
+                        playVictorySound();
+                        const box = document.getElementById('level-complete-box');
+                        const nextBtn = document.getElementById('next-lvl-btn');
+                        const msg = document.getElementById('complete-msg');
+                        box.classList.remove('hidden');
+
+                        if (currentLevelIndex < levelsData.length - 1) {
+                            msg.innerText = "🎉 Μπράβο! Τα βρήκες όλα";
+                            nextBtn.innerText = "Επόμενο επίπεδο ➔";
+                        } else {
+                            msg.innerText = "🏆 Τέλεια! Ολοκλήρωσες όλα τα επίπεδα";
+                            nextBtn.innerText = "🔄 Παίξε ξανά από την αρχή";
+                        }
+                    }, 400);
+                }
+            } else {
+                playWrongSound();
+                const origText = span.innerText;
+                span.innerText = '😢';
+                btn.classList.add('animate-shake', 'bg-rose-100', 'border-rose-400');
+                btn.disabled = true;
+                setTimeout(() => {
+                    span.innerText = origText;
+                    btn.classList.remove('animate-shake', 'bg-rose-100', 'border-rose-400');
+                    btn.disabled = false;
+                }, 1500);
+            }
+        }
+
+        function nextLevel() {
+            if (currentLevelIndex < levelsData.length - 1) {
+                currentLevelIndex++;
+                loadLevel(currentLevelIndex);
+            } else {
+                startGame1();
+            }
+        }
+
+        // --- GAME 2 LOGIC ---
+        const g2Pages = [
+            { page: 1, targetLetter: "π", correctImages: ["image 01", "image 02", "image 25"], wrongImages: ["image 03", "image 04", "image 05", "image 06", "image 26", "image 27"] },
+            { page: 2, targetLetter: "σ", correctImages: ["image 07", "image 08", "image 28"], wrongImages: ["image 09", "image 10", "image 11", "image 12", "image 29", "image 30"] },
+            { page: 3, targetLetter: "ε", correctImages: ["image 13", "image 14", "image 31"], wrongImages: ["image 15", "image 16", "image 17", "image 18", "image 32", "image 33"] },
+            { page: 4, targetLetter: "τ", correctImages: ["image 19", "image 20", "image 34"], wrongImages: ["image 21", "image 22", "image 23", "image 24", "image 35", "image 36"] }
+        ];
+
+        let g2CurrentPage = 0;
+        let g2FoundCount = 0;
+
+        function loadGame2Page(pageIndex) {
+            const pageData = g2Pages[pageIndex];
+            g2FoundCount = 0;
+
+            document.getElementById('g2-level-indicator').innerText = `Σελίδα ${pageData.page} από 4`;
+            document.getElementById('g2-score-tracker').innerText = `Βρήκες: 0 / 3`;
+            const titleEl = document.getElementById('g2-level-title');
+            if (titleEl) {
+                titleEl.innerHTML = `Πάτησε τις εικόνες που το όνομα τους ξεκινά από <span id="g2-target-letter" class="text-rose-600 underline decoration-wavy">${pageData.targetLetter}</span>`;
+            }
+            document.getElementById('g2-level-complete-box').classList.add('hidden');
+
+            let items = shuffle([...pageData.correctImages.map(name => ({ name, isCorrect: true })), ...pageData.wrongImages.map(name => ({ name, isCorrect: false }))]);
+            const container = document.getElementById('images-grid');
+            container.innerHTML = '';
+
+            items.forEach((item) => {
+                const card = document.createElement('button');
+                card.className = `w-full h-20 sm:h-28 bg-white hover:bg-slate-50 rounded-2xl p-1 shadow border-2 border-amber-300 flex items-center justify-center transition active:scale-95 relative cursor-pointer overflow-hidden`;
+
+                const imgEl = document.createElement('img');
+                imgEl.src = `${item.name}.jpg`;
+                imgEl.alt = item.name;
+                imgEl.className = 'w-full h-full object-cover rounded-xl pointer-events-none';
+                imgEl.onerror = function() {
+                    this.onerror = null;
+                    this.src = `https://placehold.co/300x200/fef3c7/78350f?text=${encodeURIComponent(item.name)}`;
+                };
+
+                const sadOverlay = document.createElement('div');
+                sadOverlay.className = 'sad-overlay absolute inset-0 bg-rose-500/80 flex items-center justify-center text-3xl hidden animate-bounce z-10';
+                sadOverlay.innerText = '😢';
+
+                card.appendChild(imgEl);
+                card.appendChild(sadOverlay);
+                card.onclick = () => handleGame2CardClick(card, item, sadOverlay);
+                container.appendChild(card);
+            });
+        }
+
+        function handleGame2CardClick(card, item, sadOverlay) {
+            if (card.classList.contains('is-correct')) return;
+            if (item.isCorrect) {
+                playCorrectSound();
+                card.classList.add('is-correct', 'ring-4', 'ring-emerald-500', 'border-emerald-600');
+                card.disabled = true;
+                g2FoundCount++;
+                document.getElementById('g2-score-tracker').innerText = `Βρήκες: ${g2FoundCount} / 3`;
+
+                if (g2FoundCount === 3) {
+                    setTimeout(() => {
+                        playVictorySound();
+                        const box = document.getElementById('g2-level-complete-box');
+                        const msg = document.getElementById('g2-complete-msg');
+                        box.classList.remove('hidden');
+
+                        if (g2CurrentPage < g2Pages.length - 1) {
+                            msg.innerText = "🎉 Μπράβο! Βρήκες τις σωστές εικόνες";
+                            g2PageTimer = setTimeout(() => {
+                                g2CurrentPage++;
+                                loadGame2Page(g2CurrentPage);
+                            }, 2000);
+                        } else {
+                            box.innerHTML = `
+                                <p class="text-xl font-bold mb-2">🏆 Τέλεια! Ολοκλήρωσες όλα τα επίπεδα</p>
+                                <button onclick="startGame2()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm px-5 py-2 rounded-xl shadow cursor-pointer">
+                                    🔄 Παίξε ξανά από την αρχή
+                                </button>
+                            `;
+                        }
+                    }, 400);
+                }
+            } else {
+                playWrongSound();
+                sadOverlay.classList.remove('hidden');
+                card.classList.add('animate-shake');
+                card.disabled = true;
+                setTimeout(() => {
+                    sadOverlay.classList.add('hidden');
+                    card.classList.remove('animate-shake');
+                    card.disabled = false;
+                }, 1500);
+            }
+        }
+
+        // --- GAME 3 LOGIC ---
+        const g3Pages = [
+            { page: 1, imageName: "image 37", wordPattern: "__πόνι", correctSyllable: "πε", completedWord: "πεπόνι", options: ["πε", "σα", "τα", "τε"] },
+            { page: 2, imageName: "image 38", wordPattern: "κα__τίνα", correctSyllable: "σε", completedWord: "κασετίνα", options: ["πα", "σε", "πε", "τα"] },
+            { page: 3, imageName: "image 39", wordPattern: "κασέ__", correctSyllable: "τα", completedWord: "κασέτα", options: ["τε", "πα", "τα", "σε"] },
+            { page: 4, imageName: "image 40", wordPattern: "__λάτα", correctSyllable: "σα", completedWord: "σαλάτα", options: ["πα", "σα", "τα", "σε"] },
+            { page: 5, imageName: "image 41", wordPattern: "πατά__ς", correctSyllable: "τε", completedWord: "πατάτες", options: ["πε", "τε", "σα", "σε"] },
+            { page: 6, imageName: "image 42", wordPattern: "__τέρι", correctSyllable: "ασ", completedWord: "αστέρι", options: ["ασ", "ατ", "σα", "σε"] },
+            { page: 7, imageName: "image 43", wordPattern: "κ__έλο", correctSyllable: "απ", completedWord: "καπέλο", options: ["επ", "απ", "ετ", "εσ"] },
+            { page: 8, imageName: "image 44", wordPattern: "π__αλούδα", correctSyllable: "ετ", completedWord: "πεταλούδα", options: ["επ", "ετ", "σε", "τε"] }
+        ];
+
+        let g3CurrentPage = 0;
+        let g3FoundCount = 0;
+
+        function loadGame3Page(pageIndex) {
+            const pageData = g3Pages[pageIndex];
+            g3FoundCount = 0;
+            document.getElementById('g3-level-indicator').innerText = `Σελίδα ${pageData.page} από 8`;
+            document.getElementById('g3-score-tracker').innerText = `Βρήκες: 0 / 1`;
+            document.getElementById('g3-level-complete-box').classList.add('hidden');
+
+            const imgEl = document.getElementById('g3-image');
+            imgEl.src = `${pageData.imageName}.jpg`;
+            imgEl.onerror = function() {
+                this.onerror = null;
+                this.src = `https://placehold.co/300x200/fef3c7/78350f?text=${encodeURIComponent(pageData.imageName)}`;
+            };
+
+            document.getElementById('g3-word-display').innerText = pageData.wordPattern;
+            const grid = document.getElementById('g3-options-grid');
+            grid.innerHTML = '';
+
+            shuffle(pageData.options).forEach((syllable) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full h-12 sm:h-14 bg-white hover:bg-slate-50 text-indigo-700 text-xl font-bold rounded-xl shadow border-2 border-amber-300 flex items-center justify-center cursor-pointer`;
+                btn.innerText = syllable;
+                btn.onclick = () => handleGame3OptionClick(btn, syllable, pageData);
+                grid.appendChild(btn);
+            });
+        }
+
+        function handleGame3OptionClick(btn, selectedSyllable, pageData) {
+            if (selectedSyllable === pageData.correctSyllable) {
+                playCorrectSound();
+                btn.classList.add('bg-emerald-500', 'text-white', 'border-emerald-600');
+                document.getElementById('g3-word-display').innerText = pageData.completedWord;
+                document.getElementById('g3-score-tracker').innerText = `Βρήκες: 1 / 1`;
+
+                g3PageTimer = setTimeout(() => {
+                    if (g3CurrentPage < g3Pages.length - 1) {
+                        g3CurrentPage++;
+                        loadGame3Page(g3CurrentPage);
+                    } else {
+                        playVictorySound();
+                        document.getElementById('g3-level-complete-box').classList.remove('hidden');
+                    }
+                }, 4000);
+            } else {
+                playWrongSound();
+                const origText = btn.innerText;
+                btn.innerText = '😢';
+                btn.classList.add('animate-shake', 'bg-rose-100');
+                setTimeout(() => {
+                    btn.innerText = origText;
+                    btn.classList.remove('animate-shake', 'bg-rose-100');
+                }, 1500);
+            }
+        }
+
+        // --- GAME 4 LOGIC ---
+        const g4PairsData = [
+            { id: 1, imageName: "image 45", word: "πινέλο" },
+            { id: 2, imageName: "image 46", word: "σέλα" },
+            { id: 3, imageName: "image 47", word: "μασέλα" },
+            { id: 4, imageName: "image 48", word: "σαλάμι" },
+            { id: 5, imageName: "image 49", word: "ένατος" }
+        ];
+
+        let g4MatchedIds = new Set();
+        let g4ConfirmedConnections = [];
+        let g4IsDragging = false;
+        let g4DragStartSide = null;
+        let g4DragStartId = null;
+        let g4ArenaContainer = null;
+        let g4ActiveLineEl = null;
+        let g4ConfirmedLinesGroup = null;
+
+        function resetGame4State() {
+            g4MatchedIds.clear();
+            g4ConfirmedConnections = [];
+            g4IsDragging = false;
+            g4DragStartSide = null;
+            g4DragStartId = null;
+            if (g4ConfirmedLinesGroup) g4ConfirmedLinesGroup.innerHTML = '';
+            if (g4ActiveLineEl) g4ActiveLineEl.classList.add('hidden');
+        }
+
+        function initGame4() {
+            g4ArenaContainer = document.getElementById('g4-arena-container');
+            g4ActiveLineEl = document.getElementById('g4-active-line');
+            g4ConfirmedLinesGroup = document.getElementById('g4-confirmed-lines');
+            resetGame4State();
+
+            document.getElementById('g4-score-tracker').innerText = `Βρήκες: 0 / 5`;
+            document.getElementById('g4-victory-box').classList.add('hidden');
+
+            const shuffledImages = shuffle([...g4PairsData]);
+            const shuffledWords = shuffle([...g4PairsData]);
+
+            const imagesCol = document.getElementById('g4-images-column');
+            const wordsCol = document.getElementById('g4-words-column');
+            imagesCol.innerHTML = '';
+            wordsCol.innerHTML = '';
+
+            shuffledImages.forEach((item) => {
+                const card = document.createElement('div');
+                card.id = `g4-img-card-${item.id}`;
+                card.dataset.id = item.id;
+                card.dataset.side = 'left';
+                card.className = `g4-match-node w-full h-10 sm:h-12 bg-white rounded-xl p-1 shadow border border-amber-300 flex items-center justify-center cursor-grab select-none relative`;
+                const img = document.createElement('img');
+                img.src = `${item.imageName}.jpg`;
+                img.className = 'h-full object-contain rounded pointer-events-none';
+                img.onerror = function() {
+                    this.onerror = null;
+                    this.src = `https://placehold.co/150x100/fef3c7/78350f?text=${encodeURIComponent(item.imageName)}`;
+                };
+                card.appendChild(img);
+                card.addEventListener('pointerdown', (e) => handleG4PointerDown(e, 'left', item.id, card));
+                imagesCol.appendChild(card);
+            });
+
+            shuffledWords.forEach((item) => {
+                const card = document.createElement('div');
+                card.id = `g4-word-card-${item.id}`;
+                card.dataset.id = item.id;
+                card.dataset.side = 'right';
+                card.className = `g4-match-node w-full h-10 sm:h-12 bg-white rounded-xl p-1 shadow border border-amber-300 flex items-center justify-center cursor-grab select-none relative text-indigo-900 font-bold text-sm sm:text-base`;
+                card.innerText = item.word;
+                card.addEventListener('pointerdown', (e) => handleG4PointerDown(e, 'right', item.id, card));
+                wordsCol.appendChild(card);
+            });
+
+            window.removeEventListener('pointermove', handleG4PointerMove);
+            window.removeEventListener('pointerup', handleG4PointerUp);
+            window.addEventListener('pointermove', handleG4PointerMove);
+            window.addEventListener('pointerup', handleG4PointerUp);
+        }
+
+        function getG4AnchorPoint(cardEl, side) {
+            const arenaRect = g4ArenaContainer.getBoundingClientRect();
+            const cardRect = cardEl.getBoundingClientRect();
+            return {
+                x: side === 'left' ? cardRect.right - arenaRect.left : cardRect.left - arenaRect.left,
+                y: cardRect.top + cardRect.height / 2 - arenaRect.top
+            };
+        }
+
+        function handleG4PointerDown(e, side, id, cardEl) {
+            if (g4MatchedIds.has(id)) return;
+            initAudio();
+            g4IsDragging = true;
+            g4DragStartSide = side;
+            g4DragStartId = id;
+            const startPt = getG4AnchorPoint(cardEl, side);
+            const arenaRect = g4ArenaContainer.getBoundingClientRect();
+            g4ActiveLineEl.setAttribute('x1', startPt.x);
+            g4ActiveLineEl.setAttribute('y1', startPt.y);
+            g4ActiveLineEl.setAttribute('x2', e.clientX - arenaRect.left);
+            g4ActiveLineEl.setAttribute('y2', e.clientY - arenaRect.top);
+            g4ActiveLineEl.classList.remove('hidden');
+        }
+
+        function handleG4PointerMove(e) {
+            if (!g4IsDragging || !g4ActiveLineEl) return;
+            const arenaRect = g4ArenaContainer.getBoundingClientRect();
+            g4ActiveLineEl.setAttribute('x2', e.clientX - arenaRect.left);
+            g4ActiveLineEl.setAttribute('y2', e.clientY - arenaRect.top);
+        }
+
+        function handleG4PointerUp(e) {
+            if (!g4IsDragging) return;
+            if (g4ActiveLineEl) g4ActiveLineEl.classList.add('hidden');
+
+            const targetEl = document.elementFromPoint(e.clientX, e.clientY);
+            const dropCard = targetEl ? targetEl.closest('.g4-match-node') : null;
+
+            if (dropCard) {
+                const dropId = parseInt(dropCard.dataset.id);
+                const dropSide = dropCard.dataset.side;
+
+                if (dropSide !== g4DragStartSide && !g4MatchedIds.has(dropId)) {
+                    if (g4DragStartId === dropId) {
+                        handleG4CorrectMatch(g4DragStartId);
+                    } else {
+                        playWrongSound();
+                    }
+                }
+            }
+            g4IsDragging = false;
+        }
+
+        function handleG4CorrectMatch(id) {
+            playCorrectSound();
+            g4MatchedIds.add(id);
+            g4ConfirmedConnections.push({ leftId: id, rightId: id });
+
+            const imgCard = document.getElementById(`g4-img-card-${id}`);
+            const wordCard = document.getElementById(`g4-word-card-${id}`);
+            [imgCard, wordCard].forEach(el => {
+                if (el) el.classList.add('bg-emerald-100', 'border-emerald-500');
+            });
+
+            renderG4ConfirmedLines();
+            document.getElementById('g4-score-tracker').innerText = `Βρήκες: ${g4MatchedIds.size} / 5`;
+
+            if (g4MatchedIds.size === g4PairsData.length) {
+                setTimeout(() => {
+                    playVictorySound();
+                    document.getElementById('g4-victory-box').classList.remove('hidden');
+                }, 400);
+            }
+        }
+
+        function renderG4ConfirmedLines() {
+            if (!g4ConfirmedLinesGroup) return;
+            g4ConfirmedLinesGroup.innerHTML = '';
+            g4ConfirmedConnections.forEach((conn) => {
+                const leftCard = document.getElementById(`g4-img-card-${conn.leftId}`);
+                const rightCard = document.getElementById(`g4-word-card-${conn.rightId}`);
+                if (!leftCard || !rightCard) return;
+
+                const pt1 = getG4AnchorPoint(leftCard, 'left');
+                const pt2 = getG4AnchorPoint(rightCard, 'right');
+
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', pt1.x);
+                line.setAttribute('y1', pt1.y);
+                line.setAttribute('x2', pt2.x);
+                line.setAttribute('y2', pt2.y);
+                line.setAttribute('stroke', '#10b981');
+                line.setAttribute('stroke-width', '5');
+                line.setAttribute('stroke-linecap', 'round');
+                g4ConfirmedLinesGroup.appendChild(line);
+            });
+        }
+
+        // --- GAME 5 LOGIC ---
+        let g5Canvas = null, g5Ctx = null, g5IsDrawing = false, g5Tool = 'pencil', g5Color = '#2563eb';
+
+        function initGame5() {
+            g5Canvas = document.getElementById('g5-canvas');
+            if (!g5Canvas) return;
+            g5Ctx = g5Canvas.getContext('2d');
+            resizeG5Canvas();
+
+            g5Canvas.onpointerdown = (e) => {
+                g5IsDrawing = true;
+                const rect = g5Canvas.getBoundingClientRect();
+                g5Ctx.beginPath();
+                g5Ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+            };
+
+            g5Canvas.onpointermove = (e) => {
+                if (!g5IsDrawing) return;
+                const rect = g5Canvas.getBoundingClientRect();
+                g5Ctx.lineWidth = g5Tool === 'eraser' ? 20 : 5;
+                g5Ctx.lineCap = 'round';
+                if (g5Tool === 'eraser') {
+                    g5Ctx.globalCompositeOperation = 'destination-out';
+                } else {
+                    g5Ctx.globalCompositeOperation = 'source-over';
+                    g5Ctx.strokeStyle = g5Color;
+                }
+                g5Ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+                g5Ctx.stroke();
+            };
+
+            g5Canvas.onpointerup = () => { g5IsDrawing = false; };
+            g5Canvas.onpointerleave = () => { g5IsDrawing = false; };
+        }
+
+        function resizeG5Canvas() {
+            const container = document.getElementById('g5-canvas-container');
+            if (!container || !g5Canvas) return;
+            const rect = container.getBoundingClientRect();
+            g5Canvas.width = rect.width;
+            g5Canvas.height = rect.height;
+        }
+
+        function setG5Tool(tool) {
+            g5Tool = tool;
+            document.getElementById('g5-btn-pencil').className = tool === 'pencil' 
+                ? "flex items-center gap-1 px-3 py-1 rounded-lg font-bold text-white bg-indigo-600 text-xs sm:text-sm cursor-pointer"
+                : "flex items-center gap-1 px-3 py-1 rounded-lg font-bold text-slate-700 bg-slate-100 border text-xs sm:text-sm cursor-pointer";
+            document.getElementById('g5-btn-eraser').className = tool === 'eraser' 
+                ? "flex items-center gap-1 px-3 py-1 rounded-lg font-bold text-white bg-indigo-600 text-xs sm:text-sm cursor-pointer"
+                : "flex items-center gap-1 px-3 py-1 rounded-lg font-bold text-slate-700 bg-slate-100 border text-xs sm:text-sm cursor-pointer";
+        }
+
+        function setG5Color(color) {
+            g5Color = color;
+            setG5Tool('pencil');
+        }
+
+        function clearG5Canvas() {
+            if (g5Canvas && g5Ctx) {
+                g5Ctx.clearRect(0, 0, g5Canvas.width, g5Canvas.height);
+            }
+        }
+    </script>
+</body>
+</html>
